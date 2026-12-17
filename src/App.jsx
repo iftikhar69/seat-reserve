@@ -67,7 +67,7 @@ export default function App() {
           </div>
           <div className="bg-linear-to-br from-indigo-100 to-violet-100 p-4">
             <img
-              src="/lab-model.gif"
+              src="./lab-model.gif"
               alt="Lab model"
               className="h-48 w-full rounded-2xl border-4 border-white object-cover shadow-md md:h-full"
             />
