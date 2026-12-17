@@ -1,16 +1,47 @@
-# React + Vite
+<div align="center">
+  <h1>SeatReserve</h1>
+  <p><strong>Find your campus computer lab seat, skip the queue.</strong></p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+  <p>
+    <img src="https://img.shields.io/badge/React-JSX-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React" />
+    <img src="https://img.shields.io/badge/Vite-Fast-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Storage-localStorage-4F46E5?style=flat-square" alt="localStorage" />
+  </p>
 
-Currently, two official plugins are available:
+  <img src="./public/lab-model.gif" alt="SeatReserve Lab Model Preview" width="85%" />
+</div>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## About The Project
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**SeatReserve** is a lightweight, fast, and minimalist web app for booking campus computer lab workstations. Students can check live seat availability, filter labs by building or time slot, and reserve a desk in seconds—with zero clutter.
 
-## Expanding the Oxlint configuration
+## Key Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Live Filtering:** Search by lab name/code, building, date, and time slot.
+- **Visual Seat Picker:** Instantly see which seats are **open** (emerald) or **taken** (rose) inside each lab.
+- **Instant Reservations:** Enter a Student ID to lock in a workstation right away.
+- **My Bookings Drawer:** View all active bookings and cancel any reservation with one click to free the seat immediately.
+- **Persistent State:** Bookings are saved directly in the browser using `localStorage`, so nothing is lost on refresh.
+
+## Project Structure
+
+The codebase is kept intentionally small and modular:
+
+```text
+seat-reserve/
+├── public/
+│   └── lab-model.gif          # Hero banner animation
+├── src/
+│   ├── components/
+│   │   ├── FilterBar.jsx      # Search, building, date & time filters
+│   │   ├── LabCatalogGrid.jsx # Lab cards with live open-seat counts
+│   │   ├── BookingModal.jsx   # Interactive seat grid & Student ID form
+│   │   └── MyBookingsDrawer.jsx # Slide-over list of saved bookings
+│   ├── data/
+│   │   └── mockLabs.js        # Sample labs, seats & time slots
+│   ├── App.jsx                # Main state & localStorage logic
+│   └── index.css              # Tailwind CSS v4 import
+└── vite.config.js
